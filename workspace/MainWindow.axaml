@@ -1,0 +1,26 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:workspace="clr-namespace:workspace"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="workspace.MainWindow"
+        x:DataType="workspace:MainWindowViewModel"
+        Title="workspace">
+    <DockControl InitializeLayout="True" InitializeFactory="True">
+        <DockControl.Factory>
+            <Factory />
+        </DockControl.Factory>
+        <RootDock>
+            <DocumentDock ItemsSource="{Binding Documents}">
+                <DocumentDock.DocumentTemplate>
+                    <DocumentTemplate x:DataType="workspace:FileDocument">
+                        <StackPanel>
+                            <TextBox Text="{Binding Content}" AcceptsReturn="True" />
+                        </StackPanel>
+                    </DocumentTemplate>
+                </DocumentDock.DocumentTemplate>
+            </DocumentDock>
+        </RootDock>
+    </DockControl>
+</Window>
